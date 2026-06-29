@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dental Art — Dr. Muhammad Ashfaq, Lahore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory:    #F7F4EF;
+    --porcelain:#EEE9E0;
+    --sage:     #8FA68C;
+    --deep:     #1C2B24;
+    --ink:      #2D3A35;
+    --mist:     #B5C4B1;
+    --gold:     #C4A45A;
+    --white:    #FFFFFF;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(247,244,239,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(143,166,140,0.2);
+    transition: box-shadow .3s;
+  }
+
+  nav.scrolled { box-shadow: 0 2px 24px rgba(28,43,36,.08); }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: var(--deep);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--sage); }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: .85rem; font-weight: 500; letter-spacing: .08em;
+    text-transform: uppercase; text-decoration: none; color: var(--ink);
+    opacity: .7; transition: opacity .2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+
+  .nav-cta {
+    background: var(--deep); color: var(--ivory) !important;
+    padding: .6rem 1.4rem; border-radius: 2rem;
+    opacity: 1 !important;
+    transition: background .2s !important;
+  }
+  .nav-cta:hover { background: var(--sage) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 72px;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 5rem;
+  }
+
+  .hero-eyebrow {
+    font-size: .75rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--sage); font-weight: 500; margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: .75rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 2rem; height: 1px; background: var(--sage);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--deep);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em { font-style: italic; color: var(--sage); }
+
+  .hero-sub {
+    font-size: 1rem; color: var(--ink); opacity: .65;
+    max-width: 36ch; margin-bottom: 3rem; line-height: 1.75;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--deep); color: var(--ivory);
+    padding: .85rem 2rem; border-radius: 3rem; font-size: .9rem;
+    font-weight: 500; text-decoration: none; letter-spacing: .02em;
+    transition: background .25s, transform .2s;
+  }
+  .btn-primary:hover { background: var(--sage); transform: translateY(-1px); }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: .5rem;
+    border: 1px solid rgba(28,43,36,.3); color: var(--deep);
+    padding: .85rem 2rem; border-radius: 3rem; font-size: .9rem;
+    font-weight: 500; text-decoration: none; letter-spacing: .02em;
+    transition: border-color .25s, transform .2s;
+  }
+  .btn-ghost:hover { border-color: var(--sage); transform: translateY(-1px); }
+
+  .hero-rating {
+    margin-top: 3.5rem; display: flex; align-items: center; gap: 1.25rem;
+  }
+  .stars { color: var(--gold); font-size: 1.1rem; letter-spacing: .1em; }
+  .rating-text { font-size: .85rem; opacity: .6; }
+  .rating-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--deep); line-height: 1; }
+
+  /* Hero right — visual panel */
+  .hero-right {
+    position: relative;
+    background: var(--deep);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-art {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Organic tooth illustration via SVG */
+  .tooth-bg {
+    width: 340px; height: 380px; opacity: .12;
+    fill: var(--sage);
+  }
+
+  .hero-card {
+    position: relative; z-index: 2;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(181,196,177,.2);
+    border-radius: 1.5rem;
+    padding: 2.5rem 3rem;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    max-width: 320px;
+  }
+
+  .hero-card-icon {
+    font-size: 3rem; margin-bottom: 1rem;
+  }
+
+  .hero-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300;
+    color: var(--ivory); margin-bottom: .5rem;
+  }
+  .hero-card p { color: var(--mist); font-size: .88rem; line-height: 1.6; }
+
+  .hero-pills {
+    position: absolute; bottom: 2.5rem; left: 0; right: 0;
+    display: flex; justify-content: center; gap: .75rem; flex-wrap: wrap;
+    padding: 0 2rem;
+  }
+  .pill {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(181,196,177,.25);
+    color: var(--mist);
+    font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
+    padding: .4rem 1rem; border-radius: 2rem;
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 7rem 5rem; }
+
+  .section-label {
+    font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--sage); font-weight: 500; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: .75rem;
+  }
+  .section-label::before {
+    content: ''; display: block; width: 1.5rem; height: 1px; background: var(--sage);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 300; line-height: 1.15;
+    color: var(--deep); margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--porcelain); }
+
+  .services-intro {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: end; margin-bottom: 5rem;
+  }
+
+  .services-desc { color: var(--ink); opacity: .7; max-width: 44ch; line-height: 1.75; }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+
+  .service-card {
+    background: var(--ivory);
+    border-radius: 1rem;
+    padding: 2.2rem;
+    border: 1px solid transparent;
+    transition: border-color .25s, transform .25s, box-shadow .25s;
+    cursor: default;
+  }
+  .service-card:hover {
+    border-color: var(--mist);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(28,43,36,.08);
+  }
+
+  .service-icon {
+    width: 48px; height: 48px;
+    background: var(--deep); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1.5rem;
+    transition: background .25s;
+  }
+  .service-card:hover .service-icon { background: var(--sage); }
+
+  .service-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 400; color: var(--deep);
+    margin-bottom: .5rem;
+  }
+  .service-card p { font-size: .87rem; opacity: .65; line-height: 1.65; }
+
+  /* ── ABOUT ── */
+  #about {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: center;
+    padding: 7rem 5rem;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-badge {
+    background: var(--deep);
+    border-radius: 1.25rem;
+    padding: 3rem;
+    color: var(--ivory);
+  }
+  .about-badge h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; font-weight: 300; line-height: 1.05;
+    margin-bottom: 1rem; color: var(--ivory);
+  }
+  .about-badge h2 span { color: var(--sage); }
+  .about-badge p { color: var(--mist); font-size: .9rem; line-height: 1.7; }
+
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: rgba(181,196,177,.2);
+    margin-top: 1.5rem; border-radius: .75rem; overflow: hidden;
+  }
+  .stat {
+    background: rgba(255,255,255,.04);
+    padding: 1.5rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 300; color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label { font-size: .75rem; color: var(--mist); letter-spacing: .08em; text-transform: uppercase; margin-top: .25rem; }
+
+  .about-content .section-title { margin-top: 1rem; }
+
+  .about-list { list-style: none; margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .about-list li {
+    display: flex; align-items: flex-start; gap: .9rem;
+    font-size: .92rem; opacity: .75; line-height: 1.6;
+  }
+  .about-list li::before {
+    content: '✦'; color: var(--sage); font-size: .6rem;
+    margin-top: .45rem; flex-shrink: 0;
+  }
+
+  /* ── REVIEWS ── */
+  #reviews { background: var(--deep); padding: 7rem 5rem; }
+
+  #reviews .section-label { color: var(--mist); }
+  #reviews .section-label::before { background: var(--mist); }
+  #reviews .section-title { color: var(--ivory); }
+
+  .reviews-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+
+  .rating-badge {
+    display: flex; align-items: center; gap: 1.25rem;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(181,196,177,.2);
+    border-radius: 1rem; padding: 1.25rem 2rem;
+  }
+  .rating-badge .big-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem; font-weight: 300; color: var(--ivory); line-height: 1;
+  }
+  .rating-badge .stars-wrap .stars { display: block; color: var(--gold); font-size: 1.15rem; }
+  .rating-badge .stars-wrap span { font-size: .8rem; color: var(--mist); }
+
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+
+  .review-card {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(181,196,177,.15);
+    border-radius: 1rem;
+    padding: 2rem;
+    transition: border-color .25s;
+  }
+  .review-card:hover { border-color: rgba(181,196,177,.4); }
+
+  .review-stars { color: var(--gold); font-size: .95rem; margin-bottom: 1rem; }
+
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 300; color: var(--ivory);
+    line-height: 1.65; margin-bottom: 1.5rem; font-style: italic;
+  }
+
+  .reviewer { display: flex; align-items: center; gap: .75rem; }
+  .reviewer-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--sage); opacity: .5;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .8rem; color: var(--deep); font-weight: 600;
+  }
+  .reviewer-name { font-size: .85rem; color: var(--ivory); font-weight: 500; }
+  .reviewer-date { font-size: .76rem; color: var(--mist); }
+
+  /* ── CONTACT ── */
+  #contact { padding: 7rem 5rem; }
+
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    align-items: start; margin-top: 3rem;
+  }
+
+  .contact-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    margin-bottom: 2rem;
+  }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--porcelain);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-label { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--sage); margin-bottom: .2rem; }
+  .contact-value { font-size: .95rem; color: var(--ink); }
+  .contact-value a { color: var(--ink); text-decoration: none; }
+  .contact-value a:hover { color: var(--sage); }
+
+  .hours-table { width: 100%; border-collapse: collapse; }
+  .hours-table tr:not(:last-child) td { padding-bottom: .75rem; }
+  .hours-table td:first-child { font-size: .82rem; opacity: .5; text-transform: uppercase; letter-spacing: .08em; width: 45%; }
+  .hours-table td:last-child { font-size: .9rem; color: var(--deep); }
+  .open-badge {
+    display: inline-flex; align-items: center; gap: .4rem;
+    background: rgba(143,166,140,.15);
+    color: var(--sage); font-size: .72rem; font-weight: 500;
+    padding: .25rem .75rem; border-radius: 2rem; margin-left: .5rem;
+  }
+  .open-badge::before { content: '●'; font-size: .5rem; }
+
+  .map-placeholder {
+    border-radius: 1rem; overflow: hidden;
+    background: var(--porcelain);
+    height: 220px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(143,166,140,.2);
+    margin-bottom: 2rem;
+    position: relative;
+  }
+  .map-placeholder svg { width: 80px; height: 80px; opacity: .2; }
+  .map-link {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .map-link a {
+    background: var(--deep); color: var(--ivory);
+    padding: .65rem 1.5rem; border-radius: 2rem;
+    font-size: .85rem; text-decoration: none;
+    transition: background .2s;
+  }
+  .map-link a:hover { background: var(--sage); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep); color: var(--mist);
+    padding: 3rem 5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: .82rem;
+  }
+  footer a { color: var(--mist); text-decoration: none; }
+  footer a:hover { color: var(--ivory); }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; color: var(--ivory); font-weight: 600;
+  }
+  .footer-logo span { color: var(--sage); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 300px; }
+    .hero-left { padding: 4rem 1.5rem 3rem; }
+
+    section, #contact, #about, #reviews { padding: 4rem 1.5rem; }
+
+    .services-intro { grid-template-columns: 1fr; gap: 1.5rem; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+
+    #about { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 1.5rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .reviews-header { flex-direction: column; align-items: flex-start; gap: 2rem; }
+
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fade-up { opacity: 1; transform: none; }
+    * { transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Dental<span>Art</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:+923009405659" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Lahore · Airline Society</p>
+    <h1 class="hero-title">Crafting <em>smiles</em><br>that last a<br>lifetime</h1>
+    <p class="hero-sub">Expert dental care under Dr. Muhammad Ashfaq — where precision meets compassion in a clean, modern environment.</p>
+    <div class="hero-actions">
+      <a href="tel:+923009405659" class="btn-primary">📞 Call to Book</a>
+      <a href="#services" class="btn-ghost">View Services</a>
+    </div>
+    <div class="hero-rating">
+      <div>
+        <div class="rating-num">4.9</div>
+        <div class="stars">★★★★★</div>
+      </div>
+      <p class="rating-text">Rated by<br>35 patients on<br>Google Maps</p>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-art">
+      <!-- Abstract tooth silhouette -->
+      <svg class="tooth-bg" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+        <path d="M100 10 C60 10 30 35 30 70 C30 90 38 108 42 130 C46 152 44 180 55 200 C62 215 80 215 90 200 C95 192 100 175 100 175 C100 175 105 192 110 200 C120 215 138 215 145 200 C156 180 154 152 158 130 C162 108 170 90 170 70 C170 35 140 10 100 10Z"/>
+      </svg>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-card-icon">🦷</div>
+      <h3>Pain-Free<br>Dentistry</h3>
+      <p>Modern techniques, gentle touch, and a team dedicated to your comfort at every visit.</p>
+    </div>
+
+    <div class="hero-pills">
+      <span class="pill">Braces</span>
+      <span class="pill">Implants</span>
+      <span class="pill">Whitening</span>
+      <span class="pill">Root Canal</span>
+      <span class="pill">Veneers</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-intro fade-up">
+    <div>
+      <p class="section-label">What we offer</p>
+      <h2 class="section-title">Comprehensive<br>dental <em>treatments</em></h2>
+    </div>
+    <p class="services-desc">From routine cleanings to complex orthodontic work, Dental Art offers the full spectrum of dental care — delivered with skill, empathy, and the latest technology.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-icon">😁</div>
+      <h4>Braces & Orthodontics</h4>
+      <p>Metal, ceramic, and clear aligner solutions to straighten teeth and perfect your bite.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">🦷</div>
+      <h4>Teeth Whitening</h4>
+      <p>Professional-grade whitening treatments for a noticeably brighter smile in one session.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">🔬</div>
+      <h4>Root Canal Therapy</h4>
+      <p>Gentle endodontic treatment to relieve pain and save your natural tooth.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">💎</div>
+      <h4>Veneers & Crowns</h4>
+      <p>Porcelain veneers and crowns crafted to restore appearance and function seamlessly.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">🛡️</div>
+      <h4>Fillings & Restoration</h4>
+      <p>Tooth-coloured composite fillings that blend naturally with your smile.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">✨</div>
+      <h4>Scaling & Cleaning</h4>
+      <p>Thorough professional cleans to prevent gum disease and keep your mouth healthy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual fade-up">
+    <div class="about-badge">
+      <h2>Dr.<br><span>Muhammad</span><br>Ashfaq</h2>
+      <p>A trusted name in Lahore dentistry — known for his calm chairside manner, diagnostic precision, and genuine care for every patient.</p>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-num">4.9</div>
+          <div class="stat-label">Google Rating</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">35+</div>
+          <div class="stat-label">Reviews</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">5★ Reviewers</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Smiles Created</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-content fade-up">
+    <p class="section-label">About the clinic</p>
+    <h2 class="section-title">Art, science,<br>and <em>compassion</em></h2>
+    <p style="opacity:.7; line-height:1.75; margin-top:1rem;">Dental Art was founded with a single belief: that outstanding dental care should feel less like a medical procedure and more like a conversation with someone who genuinely cares about your wellbeing.</p>
+    <ul class="about-list">
+      <li>Spotless, modern clinic environment maintained to the highest hygiene standards</li>
+      <li>Painless treatments using the latest anaesthetic and gentle techniques</li>
+      <li>Every procedure explained clearly before, during, and after treatment</li>
+      <li>Warm, professional staff who make every visit comfortable</li>
+      <li>Flexible evening hours — open from 5 PM to suit busy schedules</li>
+    </ul>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header">
+    <div>
+      <p class="section-label">Patient stories</p>
+      <h2 class="section-title" style="color:var(--ivory);">What our<br>patients <em>say</em></h2>
+    </div>
+    <div class="rating-badge fade-up">
+      <div class="big-num">4.9</div>
+      <div class="stars-wrap">
+        <span class="stars">★★★★★</span>
+        <span>35 Google Reviews</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"I'm satisfied with the results of my braces treatment! Dr Ashfaq is professional, kind, and always made me feel comfortable. Clean environment and supportive staff. Highly recommended."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">FT</div>
+        <div>
+          <div class="reviewer-name">Fatin Tauseef</div>
+          <div class="reviewer-date">10 months ago · Braces Treatment</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Dr. Muhammad Ashfaq is very professional, kind, and takes the time to explain everything clearly. The treatment was painless, and he made sure I was comfortable throughout."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">AN</div>
+        <div>
+          <div class="reviewer-name">Adil Nawaz</div>
+          <div class="reviewer-date">10 months ago · Local Guide · 65 reviews</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Excellent experience at this dental clinic. The staff were welcoming and professional, and the clinic itself was spotless and modern. The dentists are highly skilled yet gentle."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">SR</div>
+        <div>
+          <div class="reviewer-name">Saleh Rafaqat</div>
+          <div class="reviewer-date">9 months ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Get in touch</p>
+  <h2 class="section-title">Visit us in <em>Lahore</em></h2>
+
+  <div class="contact-grid">
+    <div class="fade-up">
+      <div class="map-placeholder">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="32" r="18" stroke="#8FA68C" stroke-width="3"/>
+          <path d="M40 10 C28 10 22 20 22 32 C22 50 40 70 40 70 C40 70 58 50 58 32 C58 20 52 10 40 10Z" fill="#1C2B24" opacity=".15"/>
+          <circle cx="40" cy="32" r="5" fill="#8FA68C"/>
+        </svg>
+        <div class="map-link">
+          <a href="https://maps.google.com/?q=187+Airline+Society+Lahore" target="_blank" rel="noopener">Open in Maps ↗</a>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Address</div>
+          <div class="contact-value">187, Commercial Area, Airline Society<br>Lahore 54000, Pakistan</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value"><a href="tel:+923009405659">+92 300 940 5659</a></div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">🌐</div>
+        <div>
+          <div class="contact-label">Facebook</div>
+          <div class="contact-value"><a href="https://facebook.com" target="_blank" rel="noopener">facebook.com/DentalArtLahore</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fade-up">
+      <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:300; color:var(--deep); margin-bottom:1.75rem;">Clinic Hours</h3>
+      <table class="hours-table">
+        <tr>
+          <td>Monday – Friday</td>
+          <td>5:00 PM – 10:00 PM <span class="open-badge">Open today</span></td>
+        </tr>
+        <tr>
+          <td>Saturday</td>
+          <td>5:00 PM – 10:00 PM</td>
+        </tr>
+        <tr>
+          <td>Sunday</td>
+          <td>By appointment</td>
+        </tr>
+      </table>
+
+      <div style="margin-top:3rem; background:var(--porcelain); border-radius:1rem; padding:2rem;">
+        <h4 style="font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:var(--deep); margin-bottom:.75rem;">Book an Appointment</h4>
+        <p style="font-size:.88rem; opacity:.65; margin-bottom:1.5rem; line-height:1.65;">Call us directly or reach out on Facebook to schedule your visit. Walk-ins welcome during open hours.</p>
+        <a href="tel:+923009405659" class="btn-primary" style="display:inline-flex;">📞 +92 300 940 5659</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Dental<span>Art</span></div>
+    <div style="margin-top:.4rem;">By Dr. Muhammad Ashfaq · Lahore, Pakistan</div>
+  </div>
+  <div style="text-align:right;">
+    <div>187, Commercial Area, Airline Society, Lahore 54000</div>
+    <div style="margin-top:.25rem;"><a href="tel:+923009405659">+92 300 940 5659</a></div>
+  </div>
+</footer>
+
+<script>
+  // Scroll shadow on nav
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Fade-up intersection observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach((el, i) => {
+    el.style.transitionDelay = (i % 3) * 0.1 + 's';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
